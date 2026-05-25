@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NS Admin Portal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="admin-portal">
+    <section id="adminLogin" class="login-panel admin-login-card">
+      <div class="brand login-brand">
+        <div class="brand-mark">NS</div>
+        <div><p>NS ADMIN</p><span>PRIVATE PORTAL</span></div>
+      </div>
+      <h1>Admin Login</h1>
+      <form id="adminLoginForm" class="login-form">
+        <label>Email<input name="email" required type="email" placeholder="admin@yourdomain.com"></label>
+        <label>Password<input name="password" required type="password" placeholder="Admin password"></label>
+        <label>OTP<input name="otp" placeholder="Optional OTP"></label>
+        <button type="submit">Login</button>
+      </form>
+      <div id="adminLoginMessage" class="notice hidden"></div>
+    </section>
+
+    <section id="adminShell" class="admin-shell hidden">
+      <header class="topbar admin-topbar">
+        <div><p class="eyebrow">Private control center</p><h1>NS Admin Portal</h1></div>
+        <div class="topbar-actions">
+          <button id="adminRefreshBtn" class="ghost-btn" type="button">Refresh</button>
+          <button id="adminLogoutBtn" class="ghost-btn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section id="adminNotice" class="notice hidden"></section>
+
+      <section class="dashboard-grid">
+        <form id="licenseForm" class="panel form-grid">
+          <h3 class="wide">Create License</h3>
+          <label>Company ID<input name="companyId" type="number" min="1" placeholder="Optional"></label>
+          <label>Plan<select name="plan"><option value="STARTER">Starter - 40 vehicles</option><option value="BUSINESS">Business - 80 vehicles</option><option value="ENTERPRISE">Enterprise - 100+ vehicles</option><option value="LOCAL">Local</option></select></label>
+          <label>Expires On<input name="expiresOn" required type="date"></label>
+          <label>Max Users<input name="maxUsers" required type="number" min="1" value="3"></label>
+          <label>Max Devices<input name="maxDevices" required type="number" min="1" value="1"></label>
+          <label>Offline Grace Days<input name="offlineGraceDays" required type="number" min="0" value="7"></label>
+          <button type="submit">Create License</button>
+        </form>
+
+        <section class="panel">
+          <h3>Security Rules</h3>
+          <div class="summary-list">
+            <div class="summary-row"><span>Customer App</span><strong>No admin tools</strong></div>
+            <div class="summary-row"><span>Admin APIs</span><strong>Token protected</strong></div>
+            <div class="summary-row"><span>Cloud</span><strong>HTTPS required</strong></div>
+          </div>
+        </section>
+
+        <form id="adminPasswordForm" class="panel form-grid">
+          <h3 class="wide">Change Admin Password</h3>
+          <label>Current Password<input name="currentPassword" required type="password"></label>
+          <label>New Password<input name="newPassword" required minlength="8" type="password"></label>
+          <button type="submit">Update Password</button>
+        </form>
+      </section>
+
+      <section class="table-wrap panel">
+        <table>
+          <thead><tr><th>License Key</th><th>Company</th><th>Plan</th><th>Status</th><th>Expiry</th><th>Users</th><th>Devices</th><th>Actions</th></tr></thead>
+          <tbody id="licensesTable"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

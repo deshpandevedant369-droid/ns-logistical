@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NS LOGISTICAL SOLUTION</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand login-brand">
+        <div class="brand-mark">NS</div>
+        <div>
+          <p>NS LOGISTICAL</p>
+          <span>SOLUTION</span>
+        </div>
+      </div>
+      <h1>Company Login</h1>
+      <p class="login-copy">Enter the login ID and password issued to your company.</p>
+      <form id="loginForm" class="login-form">
+        <label>Login ID<input name="loginId" required placeholder="company-login"></label>
+        <label>Password<input name="password" required type="password" placeholder="Password"></label>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+    <form id="quickCompanyForm" class="login-panel setup-panel">
+      <h2>Create Company Login</h2>
+      <label>Company Name<input name="name" required placeholder="NS Logistics"></label>
+      <label>Contact Name<input name="contactName" required placeholder="Operations Head"></label>
+      <label>Phone<input name="phone" required placeholder="9999999999"></label>
+      <label>Email<input name="email" required type="email" placeholder="ops@company.com"></label>
+      <label>Address<input name="address" required placeholder="Mumbai"></label>
+      <label>GST Number<input name="gstNumber" placeholder="GST / tax number"></label>
+      <label>Logo Path<input name="logoPath" placeholder="Optional logo file path"></label>
+      <label class="wide">Bank Details<input name="bankDetails" placeholder="Bank name, account, IFSC"></label>
+      <label class="wide">Payment Details<input name="paymentDetails" placeholder="UPI, payment notes, terms"></label>
+      <label>Login ID<input name="loginId" required placeholder="unique-company-login"></label>
+      <label>Password<input name="password" required type="password" placeholder="Create password"></label>
+      <button type="submit">Create And Login</button>
+    </form>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">NS</div>
+      <div>
+        <p>NS LOGISTICAL</p>
+        <span>SOLUTION</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="employees">Employees</button>
+      <button class="nav-item" data-view="trucks">Trucks</button>
+      <button class="nav-item" data-view="drivers">Drivers</button>
+      <button class="nav-item" data-view="clients">Customers</button>
+      <button class="nav-item" data-view="bookings">Deliveries</button>
+      <button class="nav-item" data-view="costs">Cost Calculator</button>
+      <button class="nav-item" data-view="billing">Billing</button>
+      <button class="nav-item" data-view="ledger">Ledger</button>
+      <button class="nav-item" data-view="reports">Reports</button>
+      <button class="nav-item" data-view="alerts">Alerts</button>
+      <button class="nav-item" data-view="users">Users</button>
+      <button class="nav-item" data-view="subscription">Subscription</button>
+      <button class="nav-item" data-view="backup">Backup</button>
+      <button class="nav-item" data-view="audit">Audit Log</button>
+      <button class="nav-item hidden" data-view="shipment">Shipment Detail</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      <span id="connectionStatus">Connecting</span>
+    </div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Fleet operations command center</p>
+        <h1>NS LOGISTICAL SOLUTION</h1>
+      </div>
+      <div class="topbar-actions">
+        <form id="shipmentSearchForm" class="shipment-search">
+          <input name="shipmentCode" placeholder="Search code, customer, truck">
+          <button type="submit" class="ghost-btn">Search</button>
+        </form>
+        <select id="companySelect" aria-label="Selected company"></select>
+        <button id="refreshBtn" class="ghost-btn" type="button">Refresh</button>
+        <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section id="notice" class="notice hidden" role="status"></section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Customers</span>
+        <strong id="statCompanies">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Employees</span>
+        <strong id="statEmployees">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Available Trucks</span>
+        <strong id="statTrucks">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Active Deliveries</span>
+        <strong id="statDeliveries">0</strong>
+      </article>
+    </section>
+
+    <section class="view active" id="view-dashboard">
+      <div class="section-heading">
+        <div>
+          <h2>Operations Overview</h2>
+          <p>Company-level summary of staff, fleet, clients, and delivery movement.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel">
+          <h3>Company Snapshot</h3>
+          <div id="companySnapshot" class="summary-list"></div>
+        </section>
+        <section class="panel">
+          <h3>Recent Deliveries</h3>
+          <div id="recentDeliveries" class="summary-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-employees">
+      <div class="section-heading">
+        <div>
+          <h2>Employees</h2>
+          <p>Dispatch, accounts, maintenance, and operations staff under the selected company.</p>
+        </div>
+      </div>
+      <form id="employeeForm" class="form-grid panel">
+        <label>Full Name<input name="fullName" required placeholder="Riya Dispatch"></label>
+        <label>Role<select name="role"><option>DISPATCHER</option><option>ADMIN</option><option>ACCOUNTANT</option><option>MECHANIC</option><option>OPERATIONS_MANAGER</option></select></label>
+        <label>Phone<input name="phone" required placeholder="7777777777"></label>
+        <label>Email<input name="email" required type="email" placeholder="staff@company.com"></label>
+        <button type="submit">Add Employee</button>
+      </form>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="employeesTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-trucks">
+      <div class="section-heading">
+        <div>
+          <h2>Trucks</h2>
+          <p>Fleet register with capacity and operational status.</p>
+        </div>
+      </div>
+      <form id="truckForm" class="form-grid panel">
+        <label>Registration<input name="registrationNumber" required placeholder="Unique truck no."></label>
+        <label>Capacity Tons<input name="capacityTons" required type="number" min="0.01" step="0.01" placeholder="18.5"></label>
+        <label>KM Per Liter<input name="fuelConsumptionKmPerLiter" required type="number" min="0" step="0.01" placeholder="4.5"></label>
+        <label>Fuel Cost/Liter<input name="fuelCostPerLiter" required type="number" min="0" step="0.01" placeholder="96"></label>
+        <label>Insurance Expiry<input name="insuranceExpiryDate" type="date"></label>
+        <label>Fitness Expiry<input name="fitnessExpiryDate" type="date"></label>
+        <label>Permit Expiry<input name="permitExpiryDate" type="date"></label>
+        <label>PUC Expiry<input name="pucExpiryDate" type="date"></label>
+        <label>Road Tax Expiry<input name="roadTaxExpiryDate" type="date"></label>
+        <button type="submit">Add Truck</button>
+      </form>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Registration</th><th>Capacity</th><th>KM/L</th><th>Fuel/L</th><th>Status</th><th>Insurance</th><th>Actions</th></tr></thead>
+          <tbody id="trucksTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-drivers">
+      <div class="section-heading">
+        <div>
+          <h2>Drivers</h2>
+          <p>Driver directory with license validity and shift availability.</p>
+        </div>
+      </div>
+      <form id="driverForm" class="form-grid panel">
+        <label>Full Name<input name="fullName" required placeholder="Asha Rao"></label>
+        <label>License No<input name="licenseNumber" required placeholder="Unique license no."></label>
+        <label>License Expiry<input name="licenseExpiryDate" required type="date"></label>
+        <label>Phone<input name="phone" required placeholder="9999999999"></label>
+        <label>Assigned Truck<select name="assignedTruckId"></select></label>
+        <button type="submit">Add Driver</button>
+      </form>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Name</th><th>License</th><th>Assigned Truck</th><th>Expiry</th><th>Phone</th><th>Availability</th><th>Actions</th></tr></thead>
+          <tbody id="driversTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-clients">
+      <div class="section-heading">
+        <div>
+          <h2>Customers</h2>
+          <p>Customer ledger with unique customer code, billing, contact, and shipment history.</p>
+        </div>
+        <form id="customerSearchForm" class="shipment-search">
+          <input name="customerCode" maxlength="6" placeholder="Customer code">
+          <button type="submit" class="ghost-btn">Find</button>
+        </form>
+      </div>
+      <form id="clientForm" class="form-grid panel">
+        <label>Name<input name="name" required placeholder="Acme Manufacturing"></label>
+        <label>Contact<input name="contactName" required placeholder="Vikram Shah"></label>
+        <label>Phone<input name="phone" required placeholder="8888888888"></label>
+        <label>Email<input name="email" required type="email" placeholder="dispatch@example.com"></label>
+        <label class="wide">Billing Address<input name="billingAddress" required placeholder="Pune Industrial Estate"></label>
+        <button type="submit">Add Client</button>
+      </form>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th>Billing</th><th>Actions</th></tr></thead>
+          <tbody id="clientsTable"></tbody>
+        </table>
+      </div>
+      <div id="customerDetail" class="shipment-detail"></div>
+    </section>
+
+    <section class="view" id="view-bookings">
+      <div class="section-heading">
+        <div>
+          <h2>Deliveries</h2>
+          <p>Book trips, lock resources, and release them when delivered.</p>
+        </div>
+      </div>
+      <form id="bookingForm" class="form-grid panel">
+        <label>Client<select name="clientId" required></select></label>
+        <label>Truck<select name="truckId" required></select></label>
+        <label>Driver<select name="driverId" required></select></label>
+        <label>Origin<input name="origin" required placeholder="Pune"></label>
+        <label>Destination<input name="destination" required placeholder="Mumbai"></label>
+        <label>Rate<input name="rate" required type="number" min="0.01" step="0.01" placeholder="18000"></label>
+        <label>GST %<input name="gstPercent" type="number" min="0" step="0.01" value="0"></label>
+        <label>Due Date<input name="dueDate" type="date"></label>
+        <label>Fuel Expense<input name="fuelExpense" type="number" min="0" step="0.01" value="0"></label>
+        <label>Toll Expense<input name="tollExpense" type="number" min="0" step="0.01" value="0"></label>
+        <label>Driver Allowance<input name="driverAllowance" type="number" min="0" step="0.01" value="0"></label>
+        <label>Loading Expense<input name="loadingExpense" type="number" min="0" step="0.01" value="0"></label>
+        <label>Maintenance Expense<input name="maintenanceExpense" type="number" min="0" step="0.01" value="0"></label>
+        <label>Misc Expense<input name="miscellaneousExpense" type="number" min="0" step="0.01" value="0"></label>
+        <button type="submit">Create Delivery</button>
+      </form>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Code</th><th>Route</th><th>Client</th><th>Truck</th><th>Driver</th><th>Rate</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="bookingsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-costs">
+      <div class="section-heading">
+        <div>
+          <h2>Cost Calculator</h2>
+          <p>Estimate delivery fuel cost from truck mileage, fuel price, route distance, and extra charges.</p>
+        </div>
+      </div>
+      <form id="costForm" class="form-grid panel">
+        <label>Truck<select name="truckId" required></select></label>
+        <label>Distance KM<input name="distanceKm" required type="number" min="0.01" step="0.01" placeholder="180"></label>
+        <label>Extra Charges<input name="extraCharges" required type="number" min="0" step="0.01" value="0"></label>
+        <label>Profit Margin %<input name="profitMargin" required type="number" min="0" step="0.01" value="0"></label>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="costResult" class="panel cost-result"></div>
+    </section>
+
+    <section class="view" id="view-billing">
+      <div class="section-heading">
+        <div>
+          <h2>Billing</h2>
+          <p>Delivery billing list with billing name, route, rate, and delivery status.</p>
+        </div>
+      </div>
+      <div class="table-wrap panel">
+        <table>
+          <thead><tr><th>Invoice</th><th>Billing Name</th><th>Route</th><th>Total</th><th>Paid</th><th>Balance</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="billingTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-ledger">
+      <div class="section-heading"><div><h2>Customer Ledger</h2><p>Customer billing, paid amount, shipment history, and balance due.</p></div></div>
+      <div id="ledgerPanel" class="shipment-detail"></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <div class="section-heading"><div><h2>Reports</h2><p>Revenue, profit/loss, pending payments, utilization, and top customers.</p></div><button id="exportDataBtn" type="button">Export Excel CSV</button></div>
+      <div id="reportsPanel" class="dashboard-grid"></div>
+    </section>
+
+    <section class="view" id="view-alerts">
+      <div class="section-heading"><div><h2>Expiry Alerts</h2><p>Truck document and driver license reminders.</p></div></div>
+      <div id="alertsPanel" class="dashboard-grid"></div>
+    </section>
+
+    <section class="view" id="view-users">
+      <div class="section-heading"><div><h2>User Roles</h2><p>Owner, admin, dispatcher, accountant, driver, and viewer access.</p></div></div>
+      <form id="userForm" class="form-grid panel">
+        <label>Full Name<input name="fullName" required placeholder="User name"></label>
+        <label>Email<input name="email" required type="email" placeholder="user@company.com"></label>
+        <label>Password<input name="password" required type="password" placeholder="Temporary password"></label>
+        <label>Role<select name="role"><option>OWNER</option><option>ADMIN</option><option>DISPATCHER</option><option>ACCOUNTANT</option><option>DRIVER</option><option>VIEWER</option></select></label>
+        <button type="submit">Add User</button>
+      </form>
+      <div class="table-wrap panel"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-subscription">
+      <div class="section-heading"><div><h2>Subscription</h2><p>Plan, expiry date, device usage, and renewal status.</p></div></div>
+      <div id="subscriptionPanel" class="dashboard-grid"></div>
+    </section>
+
+    <section class="view" id="view-backup">
+      <div class="section-heading"><div><h2>Backup And Restore</h2><p>Local backup status and cloud backup readiness.</p></div><button id="createBackupBtn" type="button">Create Backup</button></div>
+      <div id="backupPanel" class="dashboard-grid"></div>
+    </section>
+
+    <section class="view" id="view-audit">
+      <div class="section-heading"><div><h2>Audit Log</h2><p>Track changed records, payments, deletes, and status changes.</p></div></div>
+      <div class="table-wrap panel"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Path</th><th>Status</th></tr></thead><tbody id="auditTable"></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-shipment">
+      <div class="section-heading">
+        <div>
+          <h2>Shipment Detail</h2>
+          <p>Complete booking, client, truck, driver, billing, and delivery status details.</p>
+        </div>
+      </div>
+      <div id="shipmentDetail" class="shipment-detail"></div>
+    </section>
+  </main>
+  </div>
+
+  <div id="modalRoot" class="modal-root hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

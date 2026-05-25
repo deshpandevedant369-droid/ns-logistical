@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+
+ns:
+  license:
+    required: false
+    enforce-actions: true
+  admin:
+    key: ${NS_ADMIN_KEY}
+    email: ${NS_ADMIN_EMAIL}
+    password: ${NS_ADMIN_PASSWORD}
+    otp: ${NS_ADMIN_OTP:}

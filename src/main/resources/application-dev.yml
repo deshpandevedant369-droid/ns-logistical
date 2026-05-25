@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:C:/Users/admin/Documents/NS Technologies/data/fleet-logistics;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  flyway:
+    enabled: false
